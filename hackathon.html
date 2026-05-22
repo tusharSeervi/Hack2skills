@@ -29,7 +29,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 5%;display:fl
 .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width var(--tr)}
 .nav-links a:hover{color:var(--white)}
 .nav-links a:hover::after{width:100%}
-.nav-btn{font-family:var(--fh);font-size:.7rem;letter-spacing:.1em;padding:.5rem 1.2rem;border-radius:3px;background:linear-gradient(135deg,var(--purple),var(--indigo));color:#fff;text-decoration:none;border:none;fsor:none;transition:box-shadow var(--tr),transform var(--tr)}
+.nav-btn{font-family:var(--fh);font-size:.7rem;letter-spacing:.1em;padding:.5rem 1.2rem;border-radius:3px;background:linear-gradient(135deg,var(--purple),var(--indigo));color:#fff;text-decoration:none;border:none;cursor:none;transition:box-shadow var(--tr),transform var(--tr)}
 .nav-btn:hover{box-shadow:0 0 22px rgba(108,43,217,.7);transform:translateY(-1px)}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:none;border:none;background:none;padding:4px}
 .hamburger span{display:block;width:22px;height:2px;background:var(--accent);transition:var(--tr)}
@@ -351,7 +351,6 @@ footer nav a:hover{color:var(--accent)}
     </div>
   </div>
 </section>
-
 
 
 <section class="cta-sec">
