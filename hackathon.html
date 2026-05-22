@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HackVerse – Hackathon 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07050f;--bg2:#0d0a1e;--purple:#6c2bd9;--purple-lt:#9b59f5;
+  --indigo:#3b1f8c;--accent:#c084fc;--gold:#f5c518;--white:#f0edf8;
+  --muted:#9992b4;--card:#ffffff08;--card-b:rgba(155,89,245,.22);
+  --fh:'Orbitron',sans-serif;--fb:'DM Sans',sans-serif;
+  --tr:.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--fb);overflow-x:hidden;cursor:none}
+#cur{position:fixed;top:0;left:0;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen}
+#cur-r{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid rgba(192,132,252,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .13s ease-out}
+body.hov #cur{width:18px;height:18px;background:var(--gold)}
+body.hov #cur-r{width:50px;height:50px;border-color:var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 5%;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(18px);background:rgba(7,5,15,.7);border-bottom:1px solid rgba(108,43,217,.18)}
+.logo{font-family:var(--fh);font-size:.9rem;font-weight:700;letter-spacing:.18em;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;letter-spacing:.04em;transition:color var(--tr);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width var(--tr)}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-btn{font-family:var(--fh);font-size:.7rem;letter-spacing:.1em;padding:.5rem 1.2rem;border-radius:3px;background:linear-gradient(135deg,var(--purple),var(--indigo));color:#fff;text-decoration:none;border:none;fsor:none;transition:box-shadow var(--tr),transform var(--tr)}
+.nav-btn:hover{box-shadow:0 0 22px rgba(108,43,217,.7);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;border:none;background:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--accent);transition:var(--tr)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 5% 4rem;position:relative;overflow:hidden}
+#star-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;filter:blur(110px);opacity:.3;pointer-events:none}
+.hero::before{width:600px;height:600px;background:radial-gradient(circle,var(--purple),transparent 70%);top:-120px;left:-80px;animation:bA 14s ease-in-out infinite alternate}
+.hero::after{width:500px;height:500px;background:radial-gradient(circle,#1a0a50,transparent 70%);bottom:-80px;right:-60px;animation:bB 18s ease-in-out infinite alternate}
+@keyframes bA{to{transform:translate(70px,50px) scale(1.15)}}
+@keyframes bB{to{transform:translate(-50px,-35px) scale(1.1)}}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.2em;color:var(--accent);border:1px solid rgba(192,132,252,.3);padding:.35rem 1rem;border-radius:2px;margin-bottom:1.5rem;background:rgba(192,132,252,.05);animation:fU .8s .1s both;position:relative;z-index:1}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.7)}}
+.hero h1{font-family:var(--fh);font-size:clamp(2.2rem,5.5vw,4.8rem);font-weight:900;line-height:1.05;letter-spacing:.02em;background:linear-gradient(135deg,#fff 30%,var(--accent) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.2rem;animation:fU .8s .25s both;position:relative;z-index:1}
+.hero p{max-width:560px;color:var(--muted);font-size:1rem;margin-bottom:2.4rem;animation:fU .8s .4s both;position:relative;z-index:1;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fU .8s .55s both;position:relative;z-index:1}
+.btn-p{font-family:var(--fh);font-size:.72rem;letter-spacing:.12em;padding:.75rem 1.9rem;border-radius:3px;background:linear-gradient(135deg,var(--purple-lt),var(--purple));color:#fff;text-decoration:none;box-shadow:0 0 28px rgba(108,43,217,.4);transition:box-shadow var(--tr),transform var(--tr)}
+.btn-p:hover{box-shadow:0 0 48px rgba(155,89,245,.65);transform:translateY(-2px)}
+.btn-o{font-family:var(--fh);font-size:.72rem;letter-spacing:.12em;padding:.75rem 1.9rem;border-radius:3px;border:1px solid rgba(192,132,252,.4);color:var(--accent);text-decoration:none;transition:background var(--tr),border-color var(--tr)}
+.btn-o:hover{background:rgba(192,132,252,.08);border-color:var(--accent)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:1;color:var(--muted);font-size:.65rem;letter-spacing:.15em;animation:fU 1s 1s both}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--accent),transparent);animation:sL 2s ease-in-out infinite}
+@keyframes sL{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fU{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+section{position:relative;z-index:1}
+.inner{max-width:1180px;margin:0 auto;padding:0 5%}
+.sec-label{text-align:center;font-family:var(--fh);font-size:.68rem;letter-spacing:.25em;color:var(--accent);margin-bottom:.6rem;opacity:.85}
+.sec-title{text-align:center;font-family:var(--fh);font-size:clamp(1.5rem,3vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:.8rem;background:linear-gradient(135deg,var(--white) 50%,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-sub{text-align:center;color:var(--muted);max-width:520px;margin:0 auto 3.5rem;font-size:.95rem;line-height:1.7}
+.divider{width:60px;height:2px;background:linear-gradient(90deg,var(--purple),var(--accent));margin:0 auto 1rem;border-radius:2px}
+.why{padding:6rem 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%)}
+.astronaut-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px;margin-bottom:4rem}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid rgba(192,132,252,.15);animation:spin linear infinite}
+.orbit-ring:nth-child(1){width:300px;height:300px;animation-duration:20s;border-color:rgba(192,132,252,.2)}
+.orbit-ring:nth-child(2){width:420px;height:420px;animation-duration:30s;animation-direction:reverse;border-style:dashed;border-color:rgba(108,43,217,.2)}
+.orbit-ring:nth-child(3){width:540px;height:540px;animation-duration:45s;border-color:rgba(59,31,140,.18)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);top:-4px;left:50%;transform:translateX(-50%);box-shadow:0 0 10px var(--accent)}
+.orbit-dot-sm{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--purple-lt);top:-2.5px;left:50%;transform:translateX(-50%);box-shadow:0 0 6px var(--purple-lt)}
+.astro-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(108,43,217,.55) 0%,transparent 70%);filter:blur(40px);animation:glowP 4s ease-in-out infinite alternate}
+@keyframes glowP{from{opacity:.5;transform:scale(1)}to{opacity:.9;transform:scale(1.15)}}
+.astro-img{position:relative;z-index:2;width:220px;filter:drop-shadow(0 0 30px rgba(192,132,252,.5));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.benefit-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center}
+.benefits-col{display:flex;flex-direction:column;gap:1.5rem}
+.benefit-card{background:var(--card);border:1px solid var(--card-b);border-radius:8px;padding:1.4rem 1.6rem;transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);position:relative;overflow:hidden}
+.benefit-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,43,217,.08),transparent);opacity:0;transition:opacity var(--tr)}
+.benefit-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(108,43,217,.25);border-color:rgba(192,132,252,.5)}
+.benefit-card:hover::before{opacity:1}
+.benefit-card h3{font-family:var(--fh);font-size:.8rem;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:.5rem}
+.benefit-card p{color:var(--muted);font-size:.85rem;line-height:1.6}
+.benefits-col.right .benefit-card{text-align:right}
+.stats{padding:4rem 0;background:rgba(108,43,217,.06);border-top:1px solid var(--card-b);border-bottom:1px solid var(--card-b)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-num{font-family:var(--fh);font-size:clamp(1.8rem,4vw,3rem);font-weight:900;background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stat-lbl{color:var(--muted);font-size:.82rem;letter-spacing:.08em;margin-top:.4rem}
+.timeline-sec{padding:6rem 0}
+.tl-track{position:relative;height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin:4rem 0 3rem}
+.tl-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--purple),var(--accent));border-radius:2px;transition:width .4s ease}
+.tl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
+.tl-step{position:relative;cursor:none;padding-top:2rem}
+.tl-dot-wrap{position:absolute;top:-3.7rem;left:50%;transform:translateX(-50%)}
+.tl-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(192,132,252,.3);background:var(--bg);transition:all .3s ease;position:relative}
+.tl-dot::after{content:'';position:absolute;inset:-5px;border-radius:50%;background:var(--accent);opacity:0;filter:blur(6px);transition:opacity .3s}
+.tl-step.active .tl-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+.tl-step.active .tl-dot::after{opacity:.5}
+.tl-step-content{background:var(--card);border:1px solid var(--card-b);border-radius:8px;padding:1.2rem 1.3rem;transition:all .3s ease;min-height:130px}
+.tl-step.active .tl-step-content{border-color:rgba(192,132,252,.5);box-shadow:0 8px 30px rgba(108,43,217,.2)}
+.tl-step h4{font-family:var(--fh);font-size:.72rem;font-weight:600;letter-spacing:.06em;color:var(--accent);margin-bottom:.5rem;line-height:1.4}
+.tl-step p{color:var(--muted);font-size:.8rem;line-height:1.5}
+.tl-date{display:inline-block;margin-top:.7rem;font-size:.72rem;color:var(--gold);font-weight:500;letter-spacing:.05em}
+.tl-controls{display:flex;align-items:center;gap:1.5rem;justify-content:center;margin-top:2.5rem}
+.tl-btn{font-family:var(--fh);font-size:.65rem;letter-spacing:.1em;padding:.55rem 1.3rem;border-radius:3px;border:1px solid var(--card-b);background:var(--card);color:var(--accent);cursor:none;transition:all var(--tr)}
+.tl-btn:hover{background:rgba(192,132,252,.1);border-color:var(--accent)}
+.tl-btn:disabled{opacity:.3;pointer-events:none}
+.tl-indicators{display:flex;gap:.5rem}
+.tl-ind{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);cursor:none;transition:all .3s;border:none}
+.tl-ind.active{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.rewards{padding:6rem 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.rewards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1rem}
+.reward-card{background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:2rem 1.5rem;text-align:center;transition:all var(--tr);position:relative;overflow:hidden}
+.reward-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,43,217,.1),transparent 60%);opacity:0;transition:opacity var(--tr)}
+.reward-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(108,43,217,.25);border-color:rgba(192,132,252,.5)}
+.reward-card:hover::after{opacity:1}
+.reward-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+.reward-card h3{font-family:var(--fh);font-size:.85rem;font-weight:600;letter-spacing:.08em;color:var(--white);margin-bottom:.6rem}
+.reward-card p{color:var(--muted);font-size:.85rem;line-height:1.6}
+.gallery-sec{padding:6rem 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
+.gallery-item{position:relative;overflow:hidden;border-radius:8px;border:1px solid var(--card-b);cursor:none}
+.gallery-item:nth-child(1){grid-row:span 2}
+.gallery-ph{width:100%;display:flex;align-items:center;justify-content:center}
+.gallery-ph svg{opacity:.25;transition:opacity var(--tr)}
+.gallery-item:hover .gallery-ph svg{opacity:.5}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,43,217,.7),rgba(7,5,15,.5));opacity:0;transition:opacity var(--tr);display:flex;align-items:center;justify-content:center}
+.gallery-overlay span{font-family:var(--fh);font-size:.75rem;letter-spacing:.15em;color:#fff;transform:translateY(10px);transition:transform var(--tr)}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-item:hover .gallery-overlay span{transform:translateY(0)}
+.gallery-item:hover .gallery-ph{filter:brightness(.7)}
+.gallery-ph{transition:filter var(--tr)}
+.cta-sec{padding:7rem 0;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(108,43,217,.25) 0%,transparent 70%);pointer-events:none}
+.cta-sec h2{font-family:var(--fh);font-size:clamp(1.8rem,4vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:1.2rem;background:linear-gradient(135deg,#fff,var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+.cta-sec p{color:var(--muted);max-width:480px;margin:0 auto 2.5rem;line-height:1.7;position:relative;z-index:1}
+.cta-sec .btn-p{position:relative;z-index:1;font-size:.8rem;padding:1rem 2.5rem}
+footer{border-top:1px solid var(--card-b);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer p{color:var(--muted);font-size:.82rem}
+footer nav a{color:var(--muted);font-size:.82rem;text-decoration:none;margin-left:1.5rem;transition:color var(--tr)}
+footer nav a:hover{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  .benefit-grid{grid-template-columns:1fr;gap:1.5rem}
+  .astronaut-wrap{min-height:300px;margin-bottom:2rem}
+  .astro-img{width:160px}
+  .orbit-ring:nth-child(3){width:340px;height:340px}
+  .orbit-ring:nth-child(2){width:260px;height:260px}
+  .orbit-ring:nth-child(1){width:190px;height:190px}
+  .benefits-col.right .benefit-card{text-align:left}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .tl-steps{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .tl-track{display:none}
+  .tl-step{padding-top:0}
+  .tl-dot-wrap{display:none}
+  .rewards-grid{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-btn{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:550px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .rewards-grid{grid-template-columns:1fr}
+  .tl-steps{grid-template-columns:1fr}
+  .hero h1{font-size:2rem}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item:nth-child(1){grid-row:span 1}
+  footer{flex-direction:column;text-align:center}
+  footer nav a:first-child{margin-left:0}
+}
+.nav-open .nav-links{display:flex;flex-direction:column;gap:1rem;position:fixed;inset:0;top:64px;background:rgba(7,5,15,.97);padding:2rem 5%;z-index:99}
+.nav-open .nav-btn{display:block;position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:100;text-align:center}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<nav id="navbar">
+  <a href="#" class="logo">HACK<span style="color:var(--white)">VERSE</span></a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Participate</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#rewards">Rewards</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <a href="https://forms.gle/VUKxda6HHZz495RbA" target="_blank" class="nav-btn">REGISTER NOW</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero">
+  <canvas id="star-canvas"></canvas>
+  <div class="hero-badge"><i></i>&nbsp;HACKATHON 2025 &nbsp;·&nbsp; REGISTRATION OPEN</div>
+  <h1>Build the Future.<br/>Win Big.</h1>
+  <p>Join thousands of innovators, coders, and creators in the nation's most exciting hackathon. Solve real problems. Get mentored. Launch your career.</p>
+  <div class="hero-btns">
+    <a href="https://forms.gle/VUKxda6HHZz495RbA" target="_blank" class="btn-p">REGISTER NOW</a>
+    <a href="#schedule" class="btn-o">VIEW SCHEDULE</a>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="inner">
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num" data-target="5000">0</div><div class="stat-lbl">PARTICIPANTS</div></div>
+      <div class="reveal"><div class="stat-num" data-target="200">0</div><div class="stat-lbl">TEAMS</div></div>
+      <div class="reveal"><div class="stat-num" data-target="48">0</div><div class="stat-lbl">HOURS</div></div>
+      <div class="reveal"><div class="stat-num" data-prefix="Rs." data-target="10">0</div><div class="stat-lbl">LAKH IN PRIZES</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="inner">
+    <div class="sec-label">WHY PARTICIPATE?</div>
+    <div class="divider"></div>
+    <div class="sec-title">Your Launchpad to Success</div>
+    <div class="sec-sub">Everything you need to grow, connect, and make an impact — all in one event.</div>
+    <div class="benefit-grid">
+      <div class="benefits-col left reveal">
+        <div class="benefit-card">
+          <h3>Mentorship from Experts</h3>
+          <p>Gain invaluable insights and guidance from experienced technologists and domain experts who have built at scale.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Networking</h3>
+          <p>Connect with peers, professionals, and innovation leaders from across the nation. Your next co-founder is here.</p>
+        </div>
+      </div>
+      <div class="astronaut-wrap reveal">
+        <div class="orbit-ring"><div class="orbit-dot"></div></div>
+        <div class="orbit-ring"><div class="orbit-dot-sm"></div></div>
+        <div class="orbit-ring"><div class="orbit-dot"></div></div>
+        <div class="astro-glow"></div>
+        <svg class="astro-img" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" aria-label="Astronaut illustration">
+          <defs>
+            <radialGradient id="sG" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#d4d0e8"/><stop offset="100%" stop-color="#8880a8"/></radialGradient>
+            <radialGradient id="hG" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#2a1a5e"/><stop offset="60%" stop-color="#0d0820"/><stop offset="100%" stop-color="#070514"/></radialGradient>
+            <radialGradient id="vG" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="rgba(192,132,252,0.4)"/><stop offset="100%" stop-color="rgba(108,43,217,0.1)"/></radialGradient>
+          </defs>
+          <ellipse cx="100" cy="230" rx="55" ry="70" fill="url(#sG)"/>
+          <ellipse cx="45" cy="210" rx="18" ry="45" fill="url(#sG)" transform="rotate(-15 45 210)"/>
+          <ellipse cx="155" cy="205" rx="18" ry="45" fill="url(#sG)" transform="rotate(20 155 205)"/>
+          <ellipse cx="32" cy="248" rx="14" ry="11" fill="#c084fc" opacity=".7"/>
+          <ellipse cx="166" cy="242" rx="14" ry="11" fill="#c084fc" opacity=".7"/>
+          <ellipse cx="78" cy="295" rx="20" ry="30" fill="#9992b4"/>
+          <ellipse cx="122" cy="295" rx="20" ry="30" fill="#9992b4"/>
+          <ellipse cx="100" cy="115" rx="55" ry="58" fill="url(#sG)"/>
+          <ellipse cx="100" cy="112" rx="44" ry="46" fill="url(#hG)"/>
+          <ellipse cx="100" cy="110" rx="34" ry="36" fill="url(#vG)"/>
+          <ellipse cx="88" cy="98" rx="12" ry="8" fill="rgba(255,255,255,0.08)" transform="rotate(-20 88 98)"/>
+          <rect x="78" y="170" width="44" height="30" rx="6" fill="rgba(108,43,217,0.4)" stroke="rgba(192,132,252,0.3)" stroke-width="1"/>
+          <rect x="85" y="176" width="10" height="6" rx="2" fill="#c084fc" opacity=".6"/>
+          <rect x="100" y="176" width="10" height="6" rx="2" fill="#9b59f5" opacity=".6"/>
+          <rect x="88" y="186" width="24" height="4" rx="2" fill="rgba(245,197,24,0.5)"/>
+          <ellipse cx="100" cy="162" rx="38" ry="12" fill="#b0a8cc"/>
+          <ellipse cx="82" cy="96" rx="8" ry="5" fill="rgba(255,255,255,0.12)" transform="rotate(-30 82 96)"/>
+        </svg>
+      </div>
+      <div class="benefits-col right reveal">
+        <div class="benefit-card">
+          <h3>Internship Opportunities</h3>
+          <p>Stand a chance to secure internships at top institutions and innovation labs that actively scout talent at the event.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Real-World Impact</h3>
+          <p>Contribute to meaningful challenges that aim to improve lives and systems at scale — not just toy projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-sec" id="schedule">
+  <div class="inner">
+    <div class="sec-label">HACKATHON SCHEDULE</div>
+    <div class="divider"></div>
+    <div class="sec-title">Key Milestones</div>
+    <div class="sec-sub">Navigate through the hackathon journey — from registration to the grand finale.</div>
+    <div class="reveal" style="position:relative">
+      <div class="tl-track">
+        <div class="tl-fill" id="tl-fill" style="width:12.5%"></div>
+      </div>
+      <div class="tl-steps" id="tl-steps">
+        <div class="tl-step active" data-step="0">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-step-content">
+            <h4>Registrations &amp; Idea Submission Open</h4>
+            <p>Sign up your team and submit your initial idea brief. Early registration gets bonus mentorship slots.</p>
+            <span class="tl-date">Thu, Jul 04, 2025</span>
+          </div>
+        </div>
+        <div class="tl-step" data-step="1">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-step-content">
+            <h4>Introductory &amp; Problem Statement Explorer Session</h4>
+            <p>Attend the kick-off session to understand problem domains and meet your assigned mentors.</p>
+            <span class="tl-date">Thu, Jul 08, 2025</span>
+          </div>
+        </div>
+        <div class="tl-step" data-step="2">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-step-content">
+            <h4>Mentor–Mentee Connects – Begin</h4>
+            <p>One-on-one and group sessions with domain experts to refine your solution and validate approach.</p>
+            <span class="tl-date">Thu, Jul 08, 2025</span>
+          </div>
+        </div>
+        <div class="tl-step" data-step="3">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-step-content">
+            <h4>Mentor–Mentee Connects – Ends</h4>
+            <p>Final mentoring rounds wrap up. Submit your prototype and prepare for the grand presentation day.</p>
+            <span class="tl-date">Tue, Jul 16, 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-controls">
+        <button class="tl-btn" id="tl-prev" disabled aria-label="Previous milestone">PREV</button>
+        <div class="tl-indicators" id="tl-inds">
+          <button class="tl-ind active" data-i="0" aria-label="Step 1"></button>
+          <button class="tl-ind" data-i="1" aria-label="Step 2"></button>
+          <button class="tl-ind" data-i="2" aria-label="Step 3"></button>
+          <button class="tl-ind" data-i="3" aria-label="Step 4"></button>
+        </div>
+        <button class="tl-btn" id="tl-next" aria-label="Next milestone">NEXT</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rewards" id="rewards">
+  <div class="inner">
+    <div class="sec-label">REWARDS AND BENEFITS</div>
+    <div class="divider"></div>
+    <div class="sec-title">Why You Cannot Miss This</div>
+    <div class="sec-sub">Prizes, recognition, and career-defining opportunities await the best teams.</div>
+    <div class="rewards-grid">
+      <div class="reward-card reveal"><span class="reward-icon">🏆</span><h3>Grand Prize</h3><p>Rs.5 Lakh cash prize for the winning team plus trophies and national recognition across media platforms.</p></div>
+      <div class="reward-card reveal"><span class="reward-icon">🚀</span><h3>Startup Incubation</h3><p>Top 3 teams get direct access to partner incubators for 3-month acceleration and seed funding consideration.</p></div>
+      <div class="reward-card reveal"><span class="reward-icon">💼</span><h3>Internship Offers</h3><p>Scouts from 20+ companies will be present. Standout performers get on-the-spot internship and PPO offers.</p></div>
+      <div class="reward-card reveal"><span class="reward-icon">🎓</span><h3>Certifications</h3><p>All participants receive verified certificates. Top performers get letters of recommendation from judges.</p></div>
+      <div class="reward-card reveal"><span class="reward-icon">🌐</span><h3>Global Exposure</h3><p>Winning projects get featured in top tech publications and presented at international innovation conferences.</p></div>
+      <div class="reward-card reveal"><span class="reward-icon">🤝</span><h3>Network Access</h3><p>Lifetime access to the HackVerse alumni network — 10,000+ professionals across startups and Fortune 500s.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="cta-sec">
+  <div class="inner">
+    <h2>Ready to Make<br/>Your Mark?</h2>
+    <p>Registration is open now. Seats are limited — secure your spot before they run out.</p>
+    <a href="https://forms.gle/VUKxda6HHZz495RbA" target="_blank" class="btn-p">REGISTER NOW</a>
+  </div>
+</section>
+
+<footer>
+  <p>2025 HackVerse. All rights reserved.</p>
+  <nav>
+    <a href="#why">Why Participate</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#rewards">Rewards</a>
+    <a href="https://forms.gle/VUKxda6HHZz495RbA" target="_blank">Register</a>
+  </nav>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button,.benefit-card,.reward-card,.gallery-item,.tl-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))document.body.classList.remove('nav-open')});
+
+// STARS
+const canvas=document.getElementById('star-canvas'),ctx=canvas.getContext('2d');
+let stars=[];
+function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;stars=[];const n=Math.floor(canvas.width*canvas.height/2800);for(let i=0;i<n;i++)stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.4+.2,a:Math.random(),da:(Math.random()*.004+.001)*(Math.random()<.5?1:-1),vx:(Math.random()-.5)*.07,vy:(Math.random()-.5)*.04})}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;s.x=(s.x+s.vx+canvas.width)%canvas.width;s.y=(s.y+s.vy+canvas.height)%canvas.height;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(192,132,252,'+s.a*.7+')';ctx.fill()});requestAnimationFrame(draw)}
+window.addEventListener('resize',resize);resize();draw();
+
+// REVEAL
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+// COUNTER
+function animCount(el){
+  const target=parseInt(el.dataset.target),prefix=el.dataset.prefix||'';
+  let cur=0;const step=target/60;
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=prefix+Math.floor(cur).toLocaleString('en-IN')+'+';if(cur>=target)clearInterval(t)},25);
+}
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animCount(e.target);cio.unobserve(e.target)}})},{threshold:.5});
+document.querySelectorAll('.stat-num').forEach(el=>cio.observe(el));
+
+// TIMELINE
+const steps=document.querySelectorAll('.tl-step'),inds=document.querySelectorAll('.tl-ind');
+const fill=document.getElementById('tl-fill'),prevBtn=document.getElementById('tl-prev'),nextBtn=document.getElementById('tl-next');
+let active=0;
+function goTo(i){
+  steps[active].classList.remove('active');inds[active].classList.remove('active');
+  active=i;
+  steps[active].classList.add('active');inds[active].classList.add('active');
+  fill.style.width=((active+.5)/steps.length*100)+'%';
+  prevBtn.disabled=active===0;nextBtn.disabled=active===steps.length-1;
+  steps[active].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+prevBtn.addEventListener('click',()=>{if(active>0)goTo(active-1)});
+nextBtn.addEventListener('click',()=>{if(active<steps.length-1)goTo(active+1)});
+inds.forEach(ind=>ind.addEventListener('click',()=>goTo(+ind.dataset.i)));
+steps.forEach(s=>s.addEventListener('click',()=>goTo(+s.dataset.step)));
+let auto=setInterval(()=>goTo(active<steps.length-1?active+1:0),3800);
+const tlWrap=document.querySelector('.timeline-sec');
+tlWrap.addEventListener('mouseenter',()=>clearInterval(auto));
+tlWrap.addEventListener('mouseleave',()=>{clearInterval(auto);auto=setInterval(()=>goTo(active<steps.length-1?active+1:0),3800)});
+document.addEventListener('keydown',e=>{
+  if(document.activeElement.closest('.timeline-sec')||e.target.closest?.(e.target,'.tl-btn')){
+    if(e.key==='ArrowRight'&&active<steps.length-1)goTo(active+1);
+    if(e.key==='ArrowLeft'&&active>0)goTo(active-1);
+  }
+});
+
+// TOUCH SWIPE FOR TIMELINE
+let tx=null;
+document.getElementById('tl-steps').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.getElementById('tl-steps').addEventListener('touchend',e=>{
+  if(tx===null)return;
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>40){if(dx<0&&active<steps.length-1)goTo(active+1);else if(dx>0&&active>0)goTo(active-1)}
+  tx=null;
+});
+</script>
+</body>
+</html>
